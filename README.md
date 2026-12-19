@@ -1,3 +1,6 @@
+Demo video:
+https://drive.google.com/file/d/1aEjk84dYsT440AVhslngHW3yMQyvW-Ga/view?usp=sharing
+
 # SmartQuery AI
 
 SmartQuery AI is a Streamlit analytics assistant for asking natural-language
