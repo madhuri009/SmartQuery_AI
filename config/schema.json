@@ -1,0 +1,69 @@
+{
+  "database": "ecommerce_db",
+  "catalog": "AwsDataCatalog",
+  "tables": {
+    "customers": {
+      "description": "Customer profile and registration information.",
+      "columns": {
+        "customer_id": "STRING - unique customer identifier (primary key)",
+        "customer_name": "STRING - customer name",
+        "city": "STRING - customer city",
+        "signup_date": "DATE - customer registration date",
+        "customer_segment": "STRING - Regular, Premium, or New"
+      }
+    },
+    "products": {
+      "description": "Product catalog and listed prices.",
+      "columns": {
+        "product_id": "STRING - unique product identifier (primary key)",
+        "product_name": "STRING - product name",
+        "category": "STRING - product category",
+        "price": "DECIMAL(10,2) - listed product price; not the sale price"
+      }
+    },
+    "orders": {
+      "description": "Customer orders, status, payment method, and order value.",
+      "columns": {
+        "order_id": "STRING - unique order identifier (primary key)",
+        "customer_id": "STRING - customer identifier (foreign key)",
+        "order_date": "DATE - order placement date",
+        "order_status": "STRING - Delivered, Shipped, Processing, or Cancelled",
+        "payment_method": "STRING - UPI, Credit Card, Debit Card, Net Banking, or Cash on Delivery",
+        "total_amount": "DECIMAL(10,2) - total order value"
+      }
+    },
+    "order_items": {
+      "description": "Product line items belonging to customer orders.",
+      "columns": {
+        "order_item_id": "STRING - unique order item identifier (primary key)",
+        "order_id": "STRING - order identifier (foreign key)",
+        "product_id": "STRING - product identifier (foreign key)",
+        "quantity": "INT - number of units purchased",
+        "unit_price": "DECIMAL(10,2) - actual selling price per unit"
+      }
+    }
+  },
+  "relationships": [
+    {
+      "tables": ["customers", "orders"],
+      "join": "customers.customer_id = orders.customer_id"
+    },
+    {
+      "tables": ["orders", "order_items"],
+      "join": "orders.order_id = order_items.order_id"
+    },
+    {
+      "tables": ["products", "order_items"],
+      "join": "products.product_id = order_items.product_id"
+    }
+  ],
+  "business_definitions": {
+    "Order Value": "orders.total_amount",
+    "Average Order Value": "AVG(orders.total_amount)",
+    "Item Revenue": "order_items.quantity * order_items.unit_price",
+    "Product Revenue": "SUM(order_items.quantity * order_items.unit_price)",
+    "Category Revenue": "Item Revenue grouped by products.category",
+    "Monthly Sales": "Sales grouped by month of orders.order_date",
+    "Revenue cancellation rule": "Exclude orders where orders.order_status = 'Cancelled' from sales and revenue metrics unless the user explicitly asks to include them."
+  }
+}
