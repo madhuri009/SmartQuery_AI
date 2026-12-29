@@ -118,8 +118,7 @@ def _validate_tables(expression: exp.Expression) -> None:
 # --------------------------------------------------
 
 def _outer_limit(
-    expression: exp.Expression,
-    max_rows: int
+    expression: exp.Expression
 ) -> exp.Expression | None:
 
     limit = expression.args.get("limit")
@@ -252,10 +251,7 @@ def validate_sql(
     _validate_tables(expression)
 
     # Check outer LIMIT
-    limit_value = _outer_limit(
-        expression,
-        max_rows
-    )
+    limit_value = _outer_limit(expression)
 
     # Add LIMIT when missing
     if limit_value is None:
