@@ -195,4 +195,5 @@ Potential future enhancements include user authentication, stronger audit
 controls, curated metric definitions, richer chart selection, and partitioned
 datasets.
 #   S m a r t Q u e r y _ A I  
+ #   S m a r t Q u e r y _ A I  
  
