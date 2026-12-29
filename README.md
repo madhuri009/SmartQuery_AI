@@ -3,7 +3,7 @@ https://drive.google.com/file/d/1aEjk84dYsT440AVhslngHW3yMQyvW-Ga/view?usp=shari
 
 # SmartQuery AI
 
-SmartQuery AI is a Streamlit analytics assistant for asking natural-language
+SmartQuery AI is a Streamlit analytics assistant for asking natural-language  
 questions about synthetic e-commerce data stored in Amazon S3 and queried with
 Amazon Athena. Groq generates SQL, SQLGlot validates it, and the user explicitly
 reviews, validates, and executes each query.
@@ -194,6 +194,8 @@ Tests do not call Groq or AWS.
 Potential future enhancements include user authentication, stronger audit
 controls, curated metric definitions, richer chart selection, and partitioned
 datasets.
-#   S m a r t Q u e r y _ A I  
- #   S m a r t Q u e r y _ A I  
+#   S m a r t Q u e r y _ A I 
+ 
+ #   S m a r t Q u e r y _ A I 
+ 
  
